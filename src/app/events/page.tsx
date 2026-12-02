@@ -73,8 +73,8 @@ export default function EventsPage() {
             </div>
             <div className="mt-7 grid gap-5 md:grid-cols-2">
               <article className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
-                <h3 className="font-serif text-xl font-bold text-text-dark">Wednesday Night Dinners</h3>
-                <p className="mt-3 leading-relaxed text-text-body">Wednesday night dinners are still being served. There will be no dinner during Thanksgiving week.</p>
+                <h3 className="font-serif text-xl font-bold text-text-dark">Second Quarter Progress Reports</h3>
+                <p className="mt-3 leading-relaxed text-text-body">Six-week progress reports will go home the week of December 2. Please ask your student for their report and make sure they are on track in their PACEs. The second quarter ends January 6.</p>
               </article>
               <article className="rounded-2xl border border-cream-dark bg-white p-6 shadow-sm">
                 <h3 className="font-serif text-xl font-bold text-text-dark">Junior &amp; Senior Fundraiser</h3>
