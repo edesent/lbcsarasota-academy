@@ -2,40 +2,13 @@ import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SubpageHero from "@/components/SubpageHero";
+import { schoolEvents } from "@/lib/school-calendar";
 
 export const metadata: Metadata = {
   title: "School Calendar | Liberty Baptist Academy",
   description: "Important dates for the 2026–2027 school year at Liberty Baptist Academy in Sarasota, Florida.",
 };
 
-const events = [
-  ["November 3, 2026", "Election Day", "Don’t forget to vote!"],
-  ["November 5–6, 2026", "Hawks Football State Championship", "Team in Fort Pierce for the State Championship · Congratulations to our Hawks — FCAA Northwest Division Champions!"],
-  ["November 6, 2026", "Half Day", "Half day of school due to the State Championship · Last day to bring donations for Hope Children’s Home"],
-  ["November 9–16, 2026", "Senior College Trip", "Pray for Pastor and Mrs. Aiken and our seniors as they travel, seek God’s plan for their next step after graduation, and for safety."],
-  ["November 11, 2026", "Veterans Day", "We are thankful for our veterans · Students may wear patriotic shirts"],
-  ["November 20, 2026", "Half Day", "Half day of school"],
-  ["November 22, 2026 · 10:00 AM", "Liberty Baptist Church Praise Service", "You are invited to worship and thank the Lord for all He gives!"],
-  ["November 23–27, 2026", "Thanksgiving Break", "No School"],
-  ["December 2, 2026", "Basketball Practice Begins", "Students must be on task in their PACEs to be eligible to play basketball."],
-  ["December 4, 2026 · 5:00–9:00 PM", "Teen Christmas Party", "All 7th–12th graders are invited! Dinner at the Shefflers’ and dessert at the Swartzes’. Bring a $10 white elephant gift. Meet at the church at 5:00 PM and return at 9:00 PM."],
-  ["December 13, 2026 · 5:30–7:30 PM", "Christmas Village", "Join Liberty Baptist Church for its annual Christmas Village with crafts for kids, games, and treats for everyone. Teens are encouraged to help serve our community."],
-  ["December 18, 2026", "Half Day & School Christmas Party", "Students will be asked to bring party food for breakfast. Parents who would like to volunteer are encouraged to contact the school."],
-  ["December 21, 2026–January 1, 2027", "Christmas Break", "No School"],
-  ["December 24, 2026 · 5:00 PM", "Christmas Eve Candlelight Service", "Join Liberty Baptist Church for a special service to praise Jesus!"],
-  ["January 4, 2027", "School Resumes"],
-  ["January 6, 2027", "End of Second Quarter"],
-  ["January 18, 2027", "Martin Luther King Jr. Day", "No School"],
-  ["February 15, 2027", "Presidents’ Day", "No School"],
-  ["March 15–19, 2027", "Spring Break", "No School"],
-  ["March 22, 2027", "End of Third Quarter"],
-  ["March 26, 2027", "Good Friday", "Half Day"],
-  ["April 13–16, 2027", "Iowa Testing"],
-  ["April — TBD", "Elementary Field Trip"],
-  ["May 20, 2027", "Field Day"],
-  ["May 21, 2027", "Last Day of School", "Dismissal at Noon"],
-  ["May 21, 2027 · 6:00 PM", "Graduation"],
-];
 
 export default function EventsPage() {
   return (
@@ -55,9 +28,23 @@ export default function EventsPage() {
               <h2 className="mt-3 font-serif text-3xl font-bold text-text-dark md:text-4xl">2026–2027 Important Dates</h2>
               <p className="mt-4 leading-relaxed text-text-body">Please note that dates marked TBD will be updated as details are finalized.</p>
             </div>
+            <section id="add-school-calendar" aria-labelledby="add-school-calendar-title" className="mb-8 scroll-mt-24 rounded-2xl border border-cream-dark bg-cream p-5 sm:p-6">
+              <h2 id="add-school-calendar-title" className="mb-2 font-serif text-xl font-bold text-text-dark">Add to your calendar</h2>
+              <p className="mb-4 text-sm text-text-body">Subscribe for updates, or download a one-time copy. Dates without a listed time appear as all-day. Events marked TBD will be included once they have a date.</p>
+              <div className="flex flex-wrap gap-3">
+                <a href="webcal://www.lbasarasota.com/events/school-calendar.ics" className="rounded-full bg-brown-light px-4 py-2 text-sm font-semibold text-white">Subscribe on iPhone or Mac</a>
+                <a href="/events/school-calendar.ics" download="Liberty-Baptist-Academy-Calendar.ics" className="rounded-full border border-brown-light px-4 py-2 text-sm font-semibold text-brown-light">Download calendar (.ics)</a>
+              </div>
+              <details className="mt-4 text-sm text-text-body">
+                <summary className="cursor-pointer font-semibold text-brown-light">Add to Google Calendar</summary>
+                <p className="mt-2">On a computer, open <a href="https://calendar.google.com/" className="underline underline-offset-2">Google Calendar</a>. Beside <strong>Other calendars</strong>, choose <strong>+</strong> → <strong>From URL</strong>. Paste the link below, then select <strong>Add calendar</strong>.</p>
+                <input aria-label="School calendar subscription URL" readOnly value="https://www.lbasarasota.com/events/school-calendar.ics" className="mt-2 w-full max-w-lg select-all rounded-lg border border-cream-dark bg-white px-3 py-2 text-text-dark" />
+                <p className="mt-2">You can also paste this link into <strong>Add Subscription Calendar</strong> in Apple Calendar.</p>
+              </details>
+            </section>
             <div className="overflow-hidden rounded-2xl border border-cream-dark bg-white shadow-sm">
-              {events.map(([date, title, note], index) => (
-                <article key={`${date}-${title}`} className={`grid gap-2 px-6 py-5 md:grid-cols-[17rem_1fr] md:gap-8 md:px-8 ${index !== events.length - 1 ? "border-b border-cream-dark" : ""}`}>
+              {schoolEvents.map(({ date, title, note }, index) => (
+                <article key={`${date}-${title}`} className={`grid gap-2 px-6 py-5 md:grid-cols-[17rem_1fr] md:gap-8 md:px-8 ${index !== schoolEvents.length - 1 ? "border-b border-cream-dark" : ""}`}>
                   <p className="font-bold text-gold-dark">{date}</p>
                   <div>
                     <h3 className="font-serif text-xl font-bold text-text-dark">{title}</h3>
