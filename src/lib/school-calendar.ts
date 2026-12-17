@@ -1,0 +1,31 @@
+type SchoolEvent = { date: string; title: string; note?: string; start?: string; end?: string };
+
+// iCalendar end dates are exclusive. Dates without a published time are all-day.
+export const schoolEvents: SchoolEvent[] = [
+  {"date":"November 3, 2026","title":"Election Day","note":"Don’t forget to vote!","start":"20261103"},
+  {"date":"November 5–6, 2026","title":"Hawks Football State Championship","note":"Team in Fort Pierce for the State Championship · Congratulations to our Hawks — FCAA Northwest Division Champions!","start":"20261105","end":"20261107"},
+  {"date":"November 6, 2026","title":"Half Day","note":"Half day of school due to the State Championship · Last day to bring donations for Hope Children’s Home","start":"20261106"},
+  {"date":"November 9–16, 2026","title":"Senior College Trip","note":"Pray for Pastor and Mrs. Aiken and our seniors as they travel, seek God’s plan for their next step after graduation, and for safety.","start":"20261109","end":"20261117"},
+  {"date":"November 11, 2026","title":"Veterans Day","note":"We are thankful for our veterans · Students may wear patriotic shirts","start":"20261111"},
+  {"date":"November 20, 2026","title":"Half Day","note":"Half day of school","start":"20261120"},
+  {"date":"November 22, 2026 · 10:00 AM","title":"Liberty Baptist Church Praise Service","note":"You are invited to worship and thank the Lord for all He gives!","start":"20261122T150000Z"},
+  {"date":"November 23–27, 2026","title":"Thanksgiving Break","note":"No School","start":"20261123","end":"20261128"},
+  {"date":"December 2, 2026","title":"Basketball Practice Begins","note":"Students must be on task in their PACEs to be eligible to play basketball.","start":"20261202"},
+  {"date":"December 4, 2026 · 5:00–9:00 PM","title":"Teen Christmas Party","note":"All 7th–12th graders are invited! Dinner at the Shefflers’ and dessert at the Swartzes’. Bring a $10 white elephant gift. Meet at the church at 5:00 PM and return at 9:00 PM.","start":"20261204T220000Z","end":"20261205T020000Z"},
+  {"date":"December 13, 2026 · 5:30–7:30 PM","title":"Christmas Village","note":"Join Liberty Baptist Church for its annual Christmas Village with crafts for kids, games, and treats for everyone. Teens are encouraged to help serve our community.","start":"20261213T223000Z","end":"20261214T003000Z"},
+  {"date":"December 18, 2026","title":"Half Day & School Christmas Party","note":"Students will be asked to bring party food for breakfast. Parents who would like to volunteer are encouraged to contact the school.","start":"20261218"},
+  {"date":"December 21, 2026–January 1, 2027","title":"Christmas Break","note":"No School","start":"20261221","end":"20270102"},
+  {"date":"December 24, 2026 · 5:00 PM","title":"Christmas Eve Candlelight Service","note":"Join Liberty Baptist Church for a special service to praise Jesus!","start":"20261224T220000Z"},
+  {"date":"January 4, 2027","title":"School Resumes","start":"20270104"},
+  {"date":"January 6, 2027","title":"End of Second Quarter","start":"20270106"},
+  {"date":"January 18, 2027","title":"Martin Luther King Jr. Day","note":"No School","start":"20270118"},
+  {"date":"February 15, 2027","title":"Presidents’ Day","note":"No School","start":"20270215"},
+  {"date":"March 15–19, 2027","title":"Spring Break","note":"No School","start":"20270315","end":"20270320"},
+  {"date":"March 22, 2027","title":"End of Third Quarter","start":"20270322"},
+  {"date":"March 26, 2027","title":"Good Friday","note":"Half Day","start":"20270326"},
+  {"date":"April 13–16, 2027","title":"Iowa Testing","start":"20270413","end":"20270417"},
+  {"date":"April — TBD","title":"Elementary Field Trip"},
+  {"date":"May 20, 2027","title":"Field Day","start":"20270520"},
+  {"date":"May 21, 2027","title":"Last Day of School","note":"Dismissal at Noon","start":"20270521"},
+  {"date":"May 21, 2027 · 6:00 PM","title":"Graduation","start":"20270521T220000Z"},
+];
