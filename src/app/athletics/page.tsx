@@ -3,6 +3,9 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SubpageHero from "@/components/SubpageHero";
+import HawksChampionship from "@/components/HawksChampionship";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Hawks Athletics | Liberty Baptist Academy",
@@ -34,16 +37,18 @@ export const metadata: Metadata = {
 };
 
 const schedule = [
-  ["Aug. 28 (Fri.)", "East Bay", "2:00 PM", "Away"],
-  ["Sept. 8 (Tues.)", "Sarasota Heat", "4:00 PM — Football only", "Home"],
-  ["Sept. 18 (Fri.)", "Faith", "4:00 PM", "Home"],
-  ["Sept. 25 (Fri.)", "East Bay", "4:00 PM", "Home"],
-  ["Oct. 6 (Tues.)", "Sarasota Heat", "4:00 PM — Football only", "Away"],
-  ["Oct. 16 (Fri.)", "Faith", "4:00 PM", "Away"],
-  ["Oct. 23 (Fri.)", "East Bay", "4:00 PM", "Away"],
+  ["2026-08-28", "Aug. 28 (Fri.)", "East Bay", "2:00 PM", "Away"],
+  ["2026-09-08", "Sept. 8 (Tues.)", "Sarasota Heat", "4:00 PM — Football only", "Home"],
+  ["2026-09-18", "Sept. 18 (Fri.)", "Faith", "4:00 PM", "Home"],
+  ["2026-09-25", "Sept. 25 (Fri.)", "East Bay", "4:00 PM", "Home"],
+  ["2026-10-06", "Oct. 6 (Tues.)", "Sarasota Heat", "4:00 PM — Football only", "Away"],
+  ["2026-10-16", "Oct. 16 (Fri.)", "Faith", "4:00 PM", "Away"],
+  ["2026-10-23", "Oct. 23 (Fri.)", "East Bay", "4:00 PM", "Away"],
 ];
 
 export default function AthleticsPage() {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+  const upcoming = schedule.filter(([date]) => date >= today);
   return (
     <>
       <Navbar />
@@ -56,6 +61,8 @@ export default function AthleticsPage() {
           actionLabel="Join Our Waiting List"
           actionHref="/apply"
         />
+
+        <HawksChampionship />
 
         <section className="py-16 md:py-24 bg-warm-white">
           <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-[.9fr_1.1fr] gap-12 items-center">
@@ -85,19 +92,19 @@ export default function AthleticsPage() {
         <section className="py-16 md:py-24 bg-cream border-y border-cream-dark">
           <div className="max-w-6xl mx-auto px-6">
             <div className="max-w-3xl mb-9">
-              <p className="text-xs font-bold tracking-[0.2em] uppercase text-gold-dark mb-3">2026 Season</p>
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-gold-dark mb-3">Upcoming Games</p>
               <h2 className="font-serif text-3xl md:text-5xl font-bold text-text-dark leading-tight mb-4">Hawks Athletic Schedule</h2>
               <p className="text-text-body leading-relaxed">
-                Check the schedule below for current game dates, opponents, times, and locations.
+                See upcoming game dates, opponents, times, and locations.
               </p>
             </div>
 
-            <div className="rounded-3xl bg-warm-white border border-cream-dark shadow-sm overflow-hidden">
+            {upcoming.length > 0 ? <div className="rounded-3xl bg-warm-white border border-cream-dark shadow-sm overflow-hidden">
               <div className="hidden md:grid grid-cols-[1.1fr_1.2fr_1.4fr_.7fr] gap-4 px-6 py-4 bg-brown-deep text-white text-sm font-bold uppercase tracking-wide">
                 <div>Date</div><div>Opponent</div><div>Time</div><div>Location</div>
               </div>
               <div className="divide-y divide-cream-dark">
-                {schedule.map(([date, opponent, time, location]) => (
+                {upcoming.map(([, date, opponent, time, location]) => (
                   <div key={`${date}-${opponent}`} className="grid md:grid-cols-[1.1fr_1.2fr_1.4fr_.7fr] gap-2 md:gap-4 px-6 py-5 text-sm md:text-base text-text-body">
                     <div><span className="md:hidden font-bold text-text-dark">Date: </span>{date}</div>
                     <div><span className="md:hidden font-bold text-text-dark">Opponent: </span>{opponent}</div>
@@ -106,7 +113,7 @@ export default function AthleticsPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div> : <p className="rounded-2xl border border-cream-dark bg-warm-white p-6 text-text-body">No upcoming games are posted. Check the <Link href="/events" className="font-semibold underline underline-offset-4">school calendar</Link> for other upcoming events.</p>}
 
             <div className="mt-8 grid md:grid-cols-2 gap-5 text-sm text-text-body">
               <div className="rounded-2xl bg-warm-white border border-cream-dark p-6">
