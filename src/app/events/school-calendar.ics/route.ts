@@ -1,6 +1,7 @@
-import { schoolEvents } from "@/lib/school-calendar";
+import { upcomingSchoolEvents } from "@/lib/upcoming-school-events";
 
 export const dynamic = "force-static";
+export const revalidate = 60;
 
 const utf8 = new TextEncoder();
 const page = "https://www.lbasarasota.com/events";
@@ -36,7 +37,7 @@ export function GET() {
     "X-WR-CALNAME:Liberty Baptist Academy School Calendar",
     "X-WR-TIMEZONE:America/New_York",
   ];
-  for (const { title, note, start, end } of schoolEvents) {
+  for (const { title, note, start, end } of upcomingSchoolEvents()) {
     if (!start) continue;
     const allDay = start.length === 8;
     const kind = allDay ? ";VALUE=DATE" : "";
