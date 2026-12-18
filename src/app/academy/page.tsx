@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SubpageHero from "@/components/SubpageHero";
 import LifeAtLiberty from "@/components/LifeAtLiberty";
+import HawksChampionship from "@/components/HawksChampionship";
 
 export const metadata: Metadata = {
   title: "Liberty Baptist Academy | K–12 Christian School in Sarasota, FL",
@@ -158,6 +159,8 @@ export default function AcademyPage() {
           actionLabel="Join Our Waiting List"
           actionHref="/apply"
         />
+
+        <HawksChampionship linkToAthletics />
 
         <section id="academics" className="py-20 md:py-24 bg-warm-white">
           <div className="max-w-6xl mx-auto px-6">
